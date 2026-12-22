@@ -1,0 +1,27 @@
+{
+  "ticket_id": "INC-4187",
+  "title": "HTTP-503 Spike After Ingress mTLS Misconfiguration",
+  "severity": "SEV-2",
+  "service": "checkout-ingress",
+  "status": "resolved",
+  "error_code": "TLS_HANDSHAKE_EXPIRED",
+  "date": "2026-11-28",
+  "owner": "Security Platform",
+  "root_cause": "An internal intermediate CA certificate expired because DNS-01 webhook IAM role lacked route53:ChangeResourceRecordSets permission, triggering CERT_MANAGER_CHALLENGE_FAILED silently for 16 days.",
+  "symptoms": "Checkout service returned HTTP-503 errors for 18% of requests while Envoy logs recorded TLS_HANDSHAKE_EXPIRED.",
+  "timeline": [
+    "09:11 UTC: Synthetic probes failed TLS verification on checkout.internal.corp.",
+    "09:20 UTC: Identified failed cert-manager Order stuck on DNS-01 challenge.",
+    "09:38 UTC: Restored route53:ChangeResourceRecordSets permission and executed cmctl renew checkout-mtls -n ingress-system.",
+    "09:45 UTC: Traffic returned to 99.99% success rate."
+  ],
+  "resolution": "Restored the Route53 IAM permission on the cert-manager webhook role, triggered manual renewal with cmctl renew, and added a Prometheus alert for any certificate with fewer than 21 days remaining.",
+  "action_items": [
+    "Alert on CERT_MANAGER_CHALLENGE_FAILED after 2 consecutive failures.",
+    "Include certificate expiry countdown on the weekly SRE readiness scorecard."
+  ],
+  "commands": [
+    "kubectl get certificate,order,challenge -n ingress-system",
+    "cmctl renew checkout-mtls -n ingress-system"
+  ]
+}

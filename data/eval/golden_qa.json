@@ -1,0 +1,542 @@
+[
+  {
+    "id": "ex-01",
+    "category": "exact_code_or_error",
+    "question": "What does ERR_REDIS_TIMEOUT indicate and what ticket documented it?",
+    "reference_answer": "ERR_REDIS_TIMEOUT occurred in INC-4021 when synchronized 24-hour TTL expiry evicted 50,000 session keys and exhausted the Redis connection pool.",
+    "expected_sources": ["inc_4021_redis_stampede.json"],
+    "expected_keywords": ["INC-4021", "ERR_REDIS_TIMEOUT", "TTL"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-02",
+    "category": "exact_code_or_error",
+    "question": "How do I resolve ERR_TF_STATE_LOCK without corrupting DynamoDB?",
+    "reference_answer": "Confirm no CI job is running, copy the Lock ID UUID, and run terraform force-unlock -force <LOCK_ID_UUID>.",
+    "expected_sources": ["terraform_state_lock_guide.md"],
+    "expected_keywords": ["force-unlock", "LOCK_ID_UUID", "DynamoDB"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-03",
+    "category": "exact_code_or_error",
+    "question": "What causes ERR_WAL_SEGMENT_REMOVED in PostgreSQL replication?",
+    "reference_answer": "WAL segment eviction causes ERR_WAL_SEGMENT_REMOVED; use pg_create_physical_replication_slot and raise wal_keep_size to 4096MB.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["pg_create_physical_replication_slot", "4096MB", "wal_keep_size"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-04",
+    "category": "exact_code_or_error",
+    "question": "Which error code triggers immediate PagerDuty paging for database replication?",
+    "reference_answer": "PG_LAG_CRITICAL triggers when replay_lag exceeds 30 seconds, shifting reads back to primary and triggering immediate PagerDuty.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["PG_LAG_CRITICAL", "30 seconds", "PagerDuty"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-05",
+    "category": "exact_code_or_error",
+    "question": "What does ERR_MAX_POLL_INTERVAL mean in Kafka consumers?",
+    "reference_answer": "Slow downstream processing prevents the consumer from calling poll() within max.poll.interval.ms, causing rebalance storms.",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["poll()", "max.poll.interval.ms", "rebalance"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-06",
+    "category": "exact_code_or_error",
+    "question": "What IAM permission fixed CERT_MANAGER_CHALLENGE_FAILED in INC-4187?",
+    "reference_answer": "Restoring route53:ChangeResourceRecordSets on the cert-manager DNS-01 webhook role fixed the challenge failure.",
+    "expected_sources": ["inc_4187_mtls_outage.json"],
+    "expected_keywords": ["route53:ChangeResourceRecordSets", "DNS-01"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-07",
+    "category": "exact_code_or_error",
+    "question": "What Kafka topic flushes gateway JWKS caches during SEC_KEY_COMPROMISE?",
+    "reference_answer": "Publish an invalidation event to security.jwks.invalidate after purging the compromised kid from JWKS.",
+    "expected_sources": ["adr_019_jwt_rotation.md"],
+    "expected_keywords": ["security.jwks.invalidate", "kid"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-08",
+    "category": "exact_code_or_error",
+    "question": "What dead-letter queue topic isolates poison-pill order messages?",
+    "reference_answer": "Divert failing offsets to dlq.orders.v2 instead of blocking the partition head.",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["dlq.orders.v2"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-09",
+    "category": "exact_code_or_error",
+    "question": "What JSON error_code must API gateway throttling responses return?",
+    "reference_answer": "Rate-limit rejections must include error_code RATE_LIMIT_EXCEEDED and the X-RateLimit-Remaining header.",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["RATE_LIMIT_EXCEEDED", "X-RateLimit-Remaining"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-10",
+    "category": "exact_code_or_error",
+    "question": "What JVM flag stops exit code 137 on Java services in Kubernetes?",
+    "reference_answer": "Set -XX:MaxRAMPercentage=75.0 so JVM heap does not compete with off-heap native memory allocations.",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["-XX:MaxRAMPercentage=75.0", "137"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-11",
+    "category": "exact_code_or_error",
+    "question": "Which TLS error appeared in Envoy logs during INC-4187?",
+    "reference_answer": "Envoy logs recorded TLS_HANDSHAKE_EXPIRED while 18% of checkout requests returned HTTP-503.",
+    "expected_sources": ["inc_4187_mtls_outage.json"],
+    "expected_keywords": ["TLS_HANDSHAKE_EXPIRED", "HTTP-503"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-12",
+    "category": "exact_code_or_error",
+    "question": "What PostgreSQL config parameter should be raised to 60s when heavy reads stall WAL replay?",
+    "reference_answer": "Increase max_standby_streaming_delay to 60s when heavy read queries block WAL replay.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["max_standby_streaming_delay", "60s"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-13",
+    "category": "exact_code_or_error",
+    "question": "What document ID defines the enterprise incident severity and SLA policy?",
+    "reference_answer": "POL-SRE-009 defines mandatory incident response times, escalation paths, and postmortem deadlines.",
+    "expected_sources": ["enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["POL-SRE-009"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-14",
+    "category": "exact_code_or_error",
+    "question": "Which Slack channel handles SEC_KEY_COMPROMISE executive notifications?",
+    "reference_answer": "Notify the Chief Information Security Officer within 15 minutes via the #sec-incident channel.",
+    "expected_sources": ["enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["#sec-incident", "15 minutes"],
+    "is_answerable": true
+  },
+  {
+    "id": "ex-15",
+    "category": "exact_code_or_error",
+    "question": "What DynamoDB table holds Terraform workspace locks?",
+    "reference_answer": "Terraform stores distributed state locks in the terraform-state-locks DynamoDB table.",
+    "expected_sources": ["terraform_state_lock_guide.md"],
+    "expected_keywords": ["terraform-state-locks"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-01",
+    "category": "semantic_conceptual",
+    "question": "Why does a container keep restarting over and over with growing wait times?",
+    "reference_answer": "Kubelet puts repeatedly crashing containers into CrashLoopBackOff with exponential restart backoff from 10s up to 300s, often due to memory pressure, missing ConfigMaps, or failing probes.",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["CrashLoopBackOff", "exponential"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-02",
+    "category": "semantic_conceptual",
+    "question": "How did the engineering team stop a thundering herd from overwhelming the auth database?",
+    "reference_answer": "They introduced random TTL jitter of plus or minus 15 percent and singleflight request coalescing, and increased max Redis pool connections from 100 to 250.",
+    "expected_sources": ["inc_4021_redis_stampede.json"],
+    "expected_keywords": ["jitter", "singleflight", "250"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-03",
+    "category": "semantic_conceptual",
+    "question": "Why did the company replace shared secret token signing with public-key cryptography?",
+    "reference_answer": "Static symmetric HS256 secrets forced synchronized restarts across 40+ microservices during rotation, so RS256 with JWKS and dual-key overlap was adopted.",
+    "expected_sources": ["adr_019_jwt_rotation.md"],
+    "expected_keywords": ["HS256", "RS256", "JWKS"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-04",
+    "category": "semantic_conceptual",
+    "question": "What happens if the Redis cache powering edge traffic throttling goes down briefly?",
+    "reference_answer": "The Envoy limiter performs fail-open degradation for up to 5 seconds if Redis becomes unreachable.",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["fail-open", "5 seconds"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-05",
+    "category": "semantic_conceptual",
+    "question": "When adding more message-queue workers does not fix backlog, what should I check?",
+    "reference_answer": "Check if a single partition is lagging sharply due to skewed message key cardinality on a tenant ID, and avoid scaling replicas beyond the partition count.",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["partition", "skewed", "idle"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-06",
+    "category": "semantic_conceptual",
+    "question": "How do we safely rename or delete database columns without breaking instant rollbacks?",
+    "reference_answer": "Use the expand-and-contract migration pattern across two separate releases so previous code revisions remain compatible.",
+    "expected_sources": ["cicd_rollback_guide.md"],
+    "expected_keywords": ["expand-and-contract", "two separate releases"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-07",
+    "category": "semantic_conceptual",
+    "question": "How long in advance should internal versus public web certificates be renewed?",
+    "reference_answer": "Internal mTLS leaf certificates expire after 90 days and renew 14 days early; external edge certificates renew at 30 days remaining.",
+    "expected_sources": ["tls_certificate_runbook.md"],
+    "expected_keywords": ["14 days", "30 days"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-08",
+    "category": "semantic_conceptual",
+    "question": "Is turning off SSL checks allowed temporarily to stop a production outage?",
+    "reference_answer": "No. Never disable TLS verification such as verify=False or NODE_TLS_REJECT_UNAUTHORIZED=0 in production.",
+    "expected_sources": ["tls_certificate_runbook.md"],
+    "expected_keywords": ["Never disable", "verify=False"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-09",
+    "category": "semantic_conceptual",
+    "question": "How much monthly downtime is allowed for Tier-0 APIs before feature freezes kick in?",
+    "reference_answer": "Tier-0 APIs target 99.95% rolling 30-day availability with a 21.6 minute monthly error budget; exhausting 100% triggers a feature deployment freeze.",
+    "expected_sources": ["enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["99.95%", "21.6 minutes", "freeze"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-10",
+    "category": "semantic_conceptual",
+    "question": "How long are incident records kept for compliance auditing?",
+    "reference_answer": "Incident tickets and audit logs are retained for 365 days in immutable cold storage.",
+    "expected_sources": ["enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["365 days", "immutable cold storage"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-11",
+    "category": "semantic_conceptual",
+    "question": "Why did the old per-pod request counter let users send twice their allowed traffic?",
+    "reference_answer": "In-memory fixed-window limiters allowed boundary burst exploits across distributed replicas.",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["fixed-window", "boundary"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-12",
+    "category": "semantic_conceptual",
+    "question": "How long do access tokens versus refresh tokens remain valid?",
+    "reference_answer": "Access tokens expire in 15 minutes and refresh tokens have a 7-day TTL.",
+    "expected_sources": ["adr_019_jwt_rotation.md"],
+    "expected_keywords": ["15 minutes", "7 days"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-13",
+    "category": "semantic_conceptual",
+    "question": "Which rules must downstream services follow when caching and verifying JWT keys?",
+    "reference_answer": "Cache JWKS for at most 10 minutes, reject alg none tokens, and verify both iss and aud claims.",
+    "expected_sources": ["adr_019_jwt_rotation.md"],
+    "expected_keywords": ["10 minutes", "none", "iss", "aud"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-14",
+    "category": "semantic_conceptual",
+    "question": "What disk metric checks if slow storage is causing database standbys to fall behind?",
+    "reference_answer": "Compare iostat -x 2 write await times on the standby volume against the primary.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["iostat", "await"],
+    "is_answerable": true
+  },
+  {
+    "id": "sem-15",
+    "category": "semantic_conceptual",
+    "question": "What rules prevent accidental cross-environment infrastructure destruction in Terraform?",
+    "reference_answer": "Isolate dev, staging, and prod state files instead of sharing one state file, and never manually delete DynamoDB lock rows without Cloud Lead approval.",
+    "expected_sources": ["terraform_state_lock_guide.md"],
+    "expected_keywords": ["isolate", "dev", "staging", "prod"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-01",
+    "category": "table_and_code_lookup",
+    "question": "According to the exit code matrix, what is the SLA and remediation for exit code 126?",
+    "reference_answer": "Exit code 126 indicates Permission Denied; rebuild the image with chmod +x on the entrypoint. Escalation SLA is 60 minutes.",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["126", "chmod +x", "60 minutes"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-02",
+    "category": "table_and_code_lookup",
+    "question": "What kubectl command shows logs from the crashed previous container instance?",
+    "reference_answer": "Run kubectl logs <pod-name> -n <namespace> --previous --tail=120.",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["--previous", "--tail=120"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-03",
+    "category": "table_and_code_lookup",
+    "question": "At what replay_lag threshold are analytics batch jobs paused?",
+    "reference_answer": "In the Severe tier (> 120 seconds replay_lag), pause analytics batch jobs and open a SEV-1 bridge.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["120 seconds", "batch jobs", "SEV-1"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-04",
+    "category": "table_and_code_lookup",
+    "question": "Give the SQL query columns used to inspect standby lag in pg_stat_replication.",
+    "reference_answer": "Select application_name, client_addr, state, sent_lsn, replay_lsn, write_lag, flush_lag, replay_lag FROM pg_stat_replication ORDER BY replay_lag DESC.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["pg_stat_replication", "write_lag", "flush_lag", "replay_lag"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-05",
+    "category": "table_and_code_lookup",
+    "question": "What is the recommended batch value for max.poll.records and partition.assignment.strategy?",
+    "reference_answer": "Use max.poll.records = 100 and partition.assignment.strategy = CooperativeStickyAssignor.",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["100", "CooperativeStickyAssignor"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-06",
+    "category": "table_and_code_lookup",
+    "question": "What bash command inspects consumer lag for the order-fulfillment-v2 group?",
+    "reference_answer": "kafka-consumer-groups.sh --bootstrap-server broker-1:9092 --describe --group order-fulfillment-v2",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["kafka-consumer-groups.sh", "order-fulfillment-v2"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-07",
+    "category": "table_and_code_lookup",
+    "question": "What requests per minute, burst capacity, and Retry-After header apply to Standard Partner?",
+    "reference_answer": "Standard Partner gets 600 requests/minute, burst capacity 60, and Retry-After: 15.",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["600", "60", "Retry-After: 15"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-08",
+    "category": "table_and_code_lookup",
+    "question": "In Argo Rollouts canary Stage 2, what traffic weight, bake time, and auto-abort trigger are configured?",
+    "reference_answer": "Stage 2 routes 25% traffic for a 10-minute bake time and aborts if p99 latency exceeds 450 ms.",
+    "expected_sources": ["cicd_rollback_guide.md"],
+    "expected_keywords": ["25%", "10 minutes", "450 ms"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-09",
+    "category": "table_and_code_lookup",
+    "question": "Which commands roll back or abort billing-api during a bad deployment?",
+    "reference_answer": "argocd app rollback billing-api --revision <previous-healthy-rev>, kubectl argo rollouts abort billing-api -n prod, and kubectl argo rollouts undo billing-api -n prod.",
+    "expected_sources": ["cicd_rollback_guide.md"],
+    "expected_keywords": ["argocd app rollback", "rollouts abort", "rollouts undo"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-10",
+    "category": "table_and_code_lookup",
+    "question": "What openssl command checks expiry dates and issuer of api.internal.corp?",
+    "reference_answer": "openssl s_client -servername api.internal.corp -connect api.internal.corp:443 piped to openssl x509 -noout -dates -issuer.",
+    "expected_sources": ["tls_certificate_runbook.md"],
+    "expected_keywords": ["openssl s_client", "x509 -noout -dates -issuer"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-11",
+    "category": "table_and_code_lookup",
+    "question": "What are the recommended memory requests and limits in the Kubernetes YAML patch example?",
+    "reference_answer": "requests memory is 1Gi (cpu 500m) and limits memory is 2Gi (cpu 1000m).",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["1Gi", "2Gi", "500m", "1000m"],
+    "is_answerable": true
+  },
+  {
+    "id": "tbl-12",
+    "category": "table_and_code_lookup",
+    "question": "What Retry-After header and quota apply to Free Sandbox API clients?",
+    "reference_answer": "Free Sandbox allows 60 requests per minute, burst capacity 10, with Retry-After: 60.",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["60", "10", "Retry-After: 60"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-01",
+    "category": "multi_hop_or_policy",
+    "question": "For INC-4021 (SEV-1), what postmortem deadline and executive update cadence applied under SLA policy?",
+    "reference_answer": "INC-4021 was SEV-1, requiring acknowledge in 5 minutes, bridge in 10 minutes, executive updates every 30 minutes, and postmortem within 48 hours.",
+    "expected_sources": ["inc_4021_redis_stampede.json", "enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["SEV-1", "30 minutes", "48 hours"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-02",
+    "category": "multi_hop_or_policy",
+    "question": "How did INC-4187 resolve certificate renewal failure and what runbook command renewed the certificate?",
+    "reference_answer": "INC-4187 restored route53:ChangeResourceRecordSets IAM permission and ran cmctl renew checkout-mtls -n ingress-system; the TLS runbook documents manual renewal via cmctl renew.",
+    "expected_sources": ["inc_4187_mtls_outage.json", "tls_certificate_runbook.md"],
+    "expected_keywords": ["cmctl renew", "route53:ChangeResourceRecordSets"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-03",
+    "category": "multi_hop_or_policy",
+    "question": "If a signing key is compromised, which two actions are required across JWT architecture and escalation policy?",
+    "reference_answer": "Purge the compromised kid and flush caches via security.jwks.invalidate, and notify the CISO within 15 minutes via #sec-incident.",
+    "expected_sources": ["adr_019_jwt_rotation.md", "enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["security.jwks.invalidate", "#sec-incident", "15 minutes"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-04",
+    "category": "multi_hop_or_policy",
+    "question": "What postmortem deadline applies to INC-4187 based on its severity level?",
+    "reference_answer": "INC-4187 is SEV-2, so its postmortem deadline is 5 business days with 60-minute status updates.",
+    "expected_sources": ["inc_4187_mtls_outage.json", "enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["SEV-2", "5 business days"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-05",
+    "category": "multi_hop_or_policy",
+    "question": "What Kafka consumer tuning change reduces rebalance storms when ERR_MAX_POLL_INTERVAL hits?",
+    "reference_answer": "Lower max.poll.records from 500 to 100, raise max.poll.interval.ms to 600000, and switch to CooperativeStickyAssignor.",
+    "expected_sources": ["kafka_consumer_lag_runbook.md"],
+    "expected_keywords": ["100", "600000", "CooperativeStickyAssignor"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-06",
+    "category": "multi_hop_or_policy",
+    "question": "Compare the canary auto-abort error trigger in Stage 1 versus Stage 3.",
+    "reference_answer": "Stage 1 aborts when HTTP 5xx rate exceeds 0.5% (5% traffic, 5 min bake), while Stage 3 aborts when error budget burn exceeds 2x (50% traffic, 15 min bake).",
+    "expected_sources": ["cicd_rollback_guide.md"],
+    "expected_keywords": ["0.5%", "2x", "50%"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-07",
+    "category": "multi_hop_or_policy",
+    "question": "Compare Tier-0 and Tier-1 monthly error budgets.",
+    "reference_answer": "Tier-0 APIs have 99.95% availability (21.6 minutes monthly error budget), while Tier-1 internal developer services have 99.9% availability (43.2 minutes monthly error budget).",
+    "expected_sources": ["enterprise_sla_and_escalation_policy.pdf"],
+    "expected_keywords": ["21.6", "43.2"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-08",
+    "category": "multi_hop_or_policy",
+    "question": "What is the difference between Internal Service and Free Sandbox rate limit quotas?",
+    "reference_answer": "Internal Service allows 6000 req/min (burst 300, Retry-After 5), whereas Free Sandbox allows 60 req/min (burst 10, Retry-After 60).",
+    "expected_sources": ["adr_014_rate_limiting.md"],
+    "expected_keywords": ["6000", "60", "300"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-09",
+    "category": "multi_hop_or_policy",
+    "question": "What new monitoring alert was proposed after INC-4187 to catch certificate expiry earlier than the internal rotation threshold?",
+    "reference_answer": "INC-4187 added a Prometheus alert for fewer than 21 days remaining, earlier than the 14-day internal rotation threshold in the TLS runbook.",
+    "expected_sources": ["inc_4187_mtls_outage.json", "tls_certificate_runbook.md"],
+    "expected_keywords": ["21 days", "14 days"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-10",
+    "category": "multi_hop_or_policy",
+    "question": "Describe the full dual-key overlap timeline for rotating RSA-2048 JWT keys.",
+    "reference_answer": "Publish the new public key to JWKS 48 hours before signing, keep the retired key published for 24 hours after access tokens expire (15-minute access token TTL).",
+    "expected_sources": ["adr_019_jwt_rotation.md"],
+    "expected_keywords": ["48 hours", "24 hours", "15 minutes"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-11",
+    "category": "multi_hop_or_policy",
+    "question": "When replica lag reaches 45 seconds, which lag tier applies and what happens automatically?",
+    "reference_answer": "45 seconds falls into Critical (PG_LAG_CRITICAL, > 30 seconds), which shifts read traffic back to the primary pool and triggers immediate PagerDuty.",
+    "expected_sources": ["postgres_replication_runbook.md"],
+    "expected_keywords": ["PG_LAG_CRITICAL", "primary", "PagerDuty"],
+    "is_answerable": true
+  },
+  {
+    "id": "mh-12",
+    "category": "multi_hop_or_policy",
+    "question": "What distinguishes exit code 137 from exit code 143 in Kubernetes?",
+    "reference_answer": "137 is SIGKILL (OOMKilled memory limit exceeded, 15m SLA), whereas 143 is SIGTERM (graceful shutdown exceeded terminationGracePeriodSeconds, 30m SLA).",
+    "expected_sources": ["k8s_crashloop_runbook.md"],
+    "expected_keywords": ["SIGKILL", "SIGTERM", "terminationGracePeriodSeconds"],
+    "is_answerable": true
+  },
+  {
+    "id": "un-01",
+    "category": "unanswerable",
+    "question": "What is the Wi-Fi password for the Chennai office guest network?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  },
+  {
+    "id": "un-02",
+    "category": "unanswerable",
+    "question": "How many vacation days do interns receive during the summer program?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  },
+  {
+    "id": "un-03",
+    "category": "unanswerable",
+    "question": "What is the cafeteria lunch menu scheduled for next Wednesday?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  },
+  {
+    "id": "un-04",
+    "category": "unanswerable",
+    "question": "Which Snowflake warehouse sizing tier is used for quarterly payroll exports?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  },
+  {
+    "id": "un-05",
+    "category": "unanswerable",
+    "question": "What is the CEO's personal mobile phone number for board escalations?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  },
+  {
+    "id": "un-06",
+    "category": "unanswerable",
+    "question": "How do I configure BGP peering between Tokyo and Frankfurt data centers?",
+    "reference_answer": "",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "is_answerable": false
+  }
+]

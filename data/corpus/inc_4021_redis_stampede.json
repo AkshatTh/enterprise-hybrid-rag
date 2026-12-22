@@ -1,0 +1,27 @@
+{
+  "ticket_id": "INC-4021",
+  "title": "Redis Cache Stampede Caused Auth Gateway Outage",
+  "severity": "SEV-1",
+  "service": "auth-gateway",
+  "status": "resolved",
+  "error_code": "ERR_REDIS_TIMEOUT",
+  "date": "2026-11-03",
+  "owner": "Identity SRE",
+  "root_cause": "Synchronized 24-hour TTL expiry evicted 50,000 hot session cache keys simultaneously, flooding PostgreSQL and causing Redis connection pool exhaustion.",
+  "symptoms": "Auth gateway p99 latency jumped from 28 ms to 4,200 ms, accompanied by HTTP-503 responses and ERR_REDIS_TIMEOUT alerts across all availability zones.",
+  "timeline": [
+    "14:02 UTC: Alertmanager fired ERR_REDIS_TIMEOUT on auth-gateway-prod.",
+    "14:06 UTC: On-call engineer declared SEV-1 and enabled emergency read-through throttling.",
+    "14:19 UTC: Deployed jittered TTL patch (base 24h +/- 15% random jitter) and singleflight request coalescing.",
+    "14:34 UTC: Latency stabilized below 35 ms; incident mitigated."
+  ],
+  "resolution": "Added random TTL jitter (+/- 15 percent), implemented singleflight request coalescing to prevent thundering herd DB reads, and raised max Redis pool connections from 100 to 250.",
+  "action_items": [
+    "Add cache-miss rate anomaly alert exceeding 40% over 2 minutes.",
+    "Load-test session warm-up script prior to scheduled Redis upgrades."
+  ],
+  "commands": [
+    "redis-cli --stat",
+    "redis-cli info stats | grep keyspace"
+  ]
+}
