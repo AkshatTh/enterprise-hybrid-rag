@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     min_retrieval_score_for_answer: float = Field(default=0.08, ge=0.0, le=1.0)
 
     # Experiment tracking
-    mlflow_tracking_uri: str = "file:./mlruns"
+    mlflow_tracking_uri: str = "sqlite:///mlflow.db"
     mlflow_experiment_name: str = "enterprise-hybrid-rag"
     eval_results_dir: str = "./artifacts"
 
