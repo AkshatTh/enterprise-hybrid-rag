@@ -122,7 +122,7 @@ def _make_chunk(
         has_table=has_table,
         has_code=has_code,
         chunk_strategy=strategy,
-        metadata={**doc.metadata},
+        metadata={**doc.metadata, "doc_content_hash": doc.content_hash},
     )
 
 

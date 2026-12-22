@@ -67,8 +67,8 @@ class HybridRetriever:
             vectors = self.embedding_provider.embed_documents([c.content for c in chunks])
             self.vector_store.upsert_chunks(chunks, vectors)
 
-        # Track document content hashes via metadata if provided, else doc_id
-        doc_hashes = [str(c.metadata.get("content_hash", c.doc_id)) for c in chunks]
+        # Track document content hashes via metadata for SHA-256 deduplication across re-ingests
+        doc_hashes = [str(c.metadata.get("doc_content_hash", c.doc_id)) for c in chunks]
         self.bm25_index.add_chunks(chunks, doc_content_hashes=doc_hashes)
         return len(chunks)
 
