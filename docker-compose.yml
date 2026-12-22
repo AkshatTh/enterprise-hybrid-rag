@@ -1,0 +1,52 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/readyz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.20.1
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      HYBRID_RAG_QDRANT_MODE: remote
+      HYBRID_RAG_QDRANT_URL: http://qdrant:6333
+      HYBRID_RAG_BM25_INDEX_PATH: /app/storage/bm25_index.json
+      HYBRID_RAG_MLFLOW_TRACKING_URI: http://mlflow:5000
+      HYBRID_RAG_JSON_LOGS: "true"
+      HYBRID_RAG_LLM_PROVIDER: ${HYBRID_RAG_LLM_PROVIDER:-extractive}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - app_storage:/app/storage
+      - ./artifacts:/app/artifacts
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+
+volumes:
+  qdrant_data:
+  mlflow_data:
+  app_storage:
